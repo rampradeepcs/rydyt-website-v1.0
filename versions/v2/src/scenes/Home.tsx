@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { Pause, Play } from 'lucide-react'
 import { asset } from '../lib/asset'
 import { FEATURES, LEAD_QUOTE, POSTS, QUOTES, STATS } from '../content'
 
@@ -12,6 +13,41 @@ function Clip({ src, label }: { src: string; label: string }) {
     else ref.current?.pause()
   }, [inView, reduced])
   return <video ref={ref} src={asset(src)} muted loop playsInline preload="metadata" aria-label={label} />
+}
+
+/* The group photo as a living picture: road, water and clouds move, the riders hold still. */
+function LivingPhoto() {
+  const ref = useRef<HTMLVideoElement>(null)
+  const inView = useInView(ref, { amount: 0.15 })
+  const reduced = useReducedMotion()
+  const [paused, setPaused] = useState(false)
+  const playing = inView && !paused && !reduced
+  useEffect(() => {
+    if (playing) ref.current?.play().catch(() => {})
+    else ref.current?.pause()
+  }, [playing])
+  return (
+    <div className="lead-photo">
+      <video
+        ref={ref}
+        poster={asset('/assets/convoy-still.webp')}
+        muted
+        loop
+        playsInline
+        preload="none"
+        role="img"
+        aria-label="Five riders coming towards you on a lakeside road at sunset"
+      >
+        <source src={asset('/assets/convoy-loop-small.mp4')} type="video/mp4" media="(max-width: 700px)" />
+        <source src={asset('/assets/convoy-loop.mp4')} type="video/mp4" />
+      </video>
+      {!reduced && (
+        <button aria-label={paused ? 'Play the moving photo' : 'Pause the moving photo'} onClick={() => setPaused((p) => !p)}>
+          {paused ? <Play size={20} /> : <Pause size={20} />}
+        </button>
+      )}
+    </div>
+  )
 }
 
 /* Five phones parked in a staggered row, like bikes outside a chai stall. */
@@ -60,8 +96,8 @@ export default function Home() {
       <section className="riders" id="riders">
         <div className="wrap">
           <figure className="lead">
-            <img src={asset('/assets/blog/dc54729e2c1b.webp')} alt="Five riders on a lakeside road in low sun" loading="lazy" />
-            <div>
+            <LivingPhoto />
+            <div className="lead-card">
               <blockquote>{LEAD_QUOTE.quote}</blockquote>
               <figcaption><b>{LEAD_QUOTE.name}</b>, {LEAD_QUOTE.city}</figcaption>
             </div>

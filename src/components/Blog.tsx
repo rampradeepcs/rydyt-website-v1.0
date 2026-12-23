@@ -12,7 +12,7 @@ const POSTS = [
     title: 'Single-Day vs Multi-Day Rides: What Changes?',
     excerpt:
       'Planning a motorcycle trip? Discover the key differences between single-day and multi-day rides, including packing essentials, route planning, bike preparation, and safety tips to make every journey smoother, safer, and more enjoyable with Rydyt.',
-    img: '/assets/blog/e01b26dd4910.jpg',
+    img: '/assets/blog/e01b26dd4910.webp',
     date: 'July 14, 2026',
   },
   {
@@ -21,7 +21,7 @@ const POSTS = [
     title: 'Managing Fuel Stops, Breaks, and Rest Stops Efficiently',
     excerpt:
       'How to plan fuel stops, rest breaks, and hydration for safer, smoother motorcycle rides. Discover practical tips to reduce fatigue, improve comfort, and enjoy every journey with smart ride planning.',
-    img: '/assets/blog/08fd23d0eaa5.jpg',
+    img: '/assets/blog/08fd23d0eaa5.webp',
     date: 'July 14, 2026',
   },
   {
@@ -30,7 +30,7 @@ const POSTS = [
     title: 'Planning a Monsoon Motorcycle Trip',
     excerpt:
       'Ride confidently through the rainy season with expert tips on motorcycle preparation, wet-weather riding techniques, route planning, and essential gear for a safe monsoon adventure.',
-    img: '/assets/blog/cce230c03974.jpg',
+    img: '/assets/blog/cce230c03974.webp',
     date: 'July 14, 2026',
   },
 ]

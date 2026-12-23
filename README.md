@@ -30,3 +30,15 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Versions
+
+One deploy publishes every version:
+
+| Version | Address | Source |
+| --- | --- | --- |
+| V0, original | `/` and `/v0/` | this folder |
+| V1, corporate | `/v1/` | `versions/v1` |
+| V2, dark | `/v2/` | `versions/v2` |
+
+`./build-site.sh` builds them all into `site/`. Pushing to `main` deploys.

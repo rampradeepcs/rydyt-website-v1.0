@@ -23,13 +23,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run build
+          cache-dependency-path: |
+            package-lock.json
+            versions/*/package-lock.json
+      - run: ./build-site.sh
         env:
-          DEPLOY_BASE: /rydyt-website-v1.0/
+          SITE_BASE: /rydyt-website-v1.0/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build

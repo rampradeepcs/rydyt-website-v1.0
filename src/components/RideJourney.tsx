@@ -112,7 +112,7 @@ const CHAPTERS: Chapter[] = [
     place: 'NH48 · Night ride',
     title: 'Night',
     caption: 'A bike goes down at the back. Every screen knows in under a second.',
-    notif: { icon: Siren, tone: 'danger', title: 'SOS — rider down', sub: 'Uday · crash detected — routing all riders' },
+    notif: { icon: Siren, tone: 'danger', title: 'SOS — rider down', sub: 'Ram · crash detected — routing all riders' },
     screen: { src: asset('/assets/hud-sos.webp'), alt: 'SOS emergency screen', label: 'Emergency SOS' },
     speed: '0',
     eta: '—',
